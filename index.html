@@ -1,15 +1,621 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-type="software" data-radius="soft" data-buttons="solid" data-tone="dark" data-motion>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Эхо погибели: гайд по боссам Lost Ark</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=site/">
-<link rel="canonical" href="site/">
-<style>body{margin:0;background:#111;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#d8c3b0}</style>
+<meta name="description" content="Гайд по событию «Эхо погибели» на русском сервере Lost Ark: шесть боссов, 18 испытаний, гифки боя, видео и награды за каждый этап.">
+<link rel="canonical" href="https://xslowly343.github.io/LA-echo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lost Ark · гайд">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xslowly343.github.io/LA-echo/">
+<meta property="og:title" content="Эхо погибели: гайд по шести боссам">
+<meta property="og:description" content="Страж святилища, Морфаз, Прокеон, Ашерат, Firehorn и Лауриэль. Все 18 испытаний с записями боя, видео и наградами. Событие идёт до 13 января.">
+<meta property="og:image" content="https://xslowly343.github.io/LA-echo/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Шесть боссов события «Эхо погибели» в Lost Ark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Эхо погибели: гайд по шести боссам">
+<meta name="twitter:image" content="https://xslowly343.github.io/LA-echo/share.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c9a45a">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..600&family=Onest:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #111111; --p-surface: #1c1c1c; --p-ink: #f2f2f2; --p-muted: #8f8f8f;
+  --p-accent: #a08672; --p-accent-ink: #111111; --p-action: #a08672; --p-action-ink: #111111;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #111111; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #a08672; --p-inv-accent-ink: #111111; --p-inv-action: #a08672; --p-inv-action-ink: #111111;
+  --font-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.9;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+  /* ---------- the hero: six bosses in one frieze on the stage; the column under the pointer widens */
+  .hero--frieze .hero__stage.frieze {
+    display: flex; gap: 2px; padding: 0; background: #000; border-radius: var(--r-lg); overflow: hidden;
+  }
+  @media (min-width: 1024px) {
+    .hero--frieze .hero__head { grid-template-rows: auto auto; row-gap: var(--s-5); }
+    .hero--frieze .hero__head > :first-child { display: contents; }
+    .hero--frieze .hero__head h1 { grid-column: 1 / span 7; grid-row: 1 / span 2; align-self: end; margin: 0; }
+    .hero--frieze .hero__head .hero__lead { grid-column: 9 / -1; grid-row: 1; align-self: end; margin: 0; max-width: none; }
+    .hero--frieze .hero__head > .btn-row { grid-column: 9 / -1; grid-row: 2; justify-content: flex-start; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hero--frieze .hero__head h1 { grid-column: 1 / span 6; }
+    .hero--frieze .hero__head .hero__lead, .hero--frieze .hero__head > .btn-row { grid-column: 7 / -1; }
+  }
+  .frieze__item {
+    position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
+    background: var(--p-surface); isolation: isolate;
+    transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  .frieze__item img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 30%); }
+  .frieze__item::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(8 8 8 / .97), rgb(8 8 8 / .88) 30%, rgb(8 8 8 / 0) 62%),
+      linear-gradient(to top, color-mix(in oklab, var(--boss) 34%, transparent), transparent 70%);
+    opacity: .9; transition: opacity .4s ease;
+  }
+  .frieze__item::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 2; pointer-events: none;
+    background: var(--boss); transform: scaleX(0); transform-origin: left; transition: transform .4s ease;
+  }
+  .frieze__item:hover::before, .frieze__item:focus-visible::before { transform: none; }
+  .frieze__tag {
+    position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 14px; display: grid; gap: 4px;
+    font: 500 15px/1.25 var(--font-text); color: #fff;
+  }
+  .frieze__tag .mono { font-size: 12px; color: #fff; letter-spacing: .04em; }
+  @media (hover: hover) and (min-width: 1024px) {
+    .frieze:hover .frieze__item { flex-grow: .8; }
+    .frieze .frieze__item:hover, .frieze .frieze__item:focus-visible { flex-grow: 2.1; }
+  }
+  @media (max-width: 1023px) {
+    .hero--frieze .hero__stage.frieze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 2px; }
+    .frieze__tag { left: 10px; right: 10px; bottom: 10px; font-size: 13px; }
+  }
+  @media (max-width: 639px) {
+    .hero--frieze .hero__stage.frieze { aspect-ratio: 3 / 3.4; }
+    .frieze__tag { font-size: 12px; }
+  }
+
+  /* ---------- the mode: the Russian client's own event window, across the wrap */
+  .mode__head { align-items: start; margin-bottom: var(--s-7); }
+  .mode__head h2, .mode__head p { margin: 0; }
+  .mode__shot { margin: 0 0 var(--s-8); border-radius: var(--r-lg); overflow: hidden; background: #0b0b0d; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgb(0 0 0 / .8); }
+  .mode__shot img { display: block; width: 100%; height: auto; }
+  .mode__shot picture { display: block; }
+  .mode-rows .rows__name { font-variant-numeric: tabular-nums; }
+  .mode-rows a.rows__name:hover { color: var(--p-accent); }
+  .mode__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode__rules { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }
+  .mode__rules li { font-size: 16px; line-height: 1.55; color: var(--ink); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+  .mode__mini { margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .mode__mini img { display: block; width: 100%; height: auto; }
+  .mode-rows a.rows__name { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* ---------- a boss: its key art as a CSS ground of the section, faded into the page; its stage number set huge */
+  .boss { position: relative; isolation: isolate; overflow: clip;
+    background: radial-gradient(70% 60% at var(--glow-x, 20%) 10%, color-mix(in oklab, var(--boss) 14%, transparent), transparent 70%), var(--bg); }
+  .boss::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    background-image: var(--art); background-size: cover; background-position: var(--pos, 50% 30%); background-repeat: no-repeat;
+    filter: saturate(.9) contrast(1.05);
+  }
+  .boss::after {   /* the stage number in outline, behind everything */
+    content: attr(data-num); position: absolute; z-index: -1; pointer-events: none;
+    top: calc(var(--padt, 96px) - 24px); right: max(16px, calc(50vw - 640px));
+    font: 600 clamp(140px, 20vw, 320px)/.8 var(--font-display); letter-spacing: -0.06em;
+    color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--boss) 60%, transparent); opacity: .45;
+  }
+  /* a wide frame (the griffon, Morphe, Lauriel): across the top, fading out before the guide */
+  .boss--wide::before {
+    inset: 0 0 auto 0; height: 74%; opacity: var(--art-o, .5);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0 25%, transparent 100%), linear-gradient(to right, rgb(0 0 0 / .45), #000 30% 45%, rgb(0 0 0 / .35) 62%, rgb(0 0 0 / .2));
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 0 25%, transparent 100%), linear-gradient(to right, rgb(0 0 0 / .45), #000 30% 45%, rgb(0 0 0 / .35) 62%, rgb(0 0 0 / .2));
+    mask-composite: intersect;
+  }
+  /* a tall frame (Prokel, Ashtarot, Firehorn): down the left half, behind the clip, fading toward the words */
+  .boss--tall { --glow-x: 15%; }
+  .boss--tall::before {
+    inset: 0 auto 0 0; width: 50%; opacity: var(--art-o, .5);
+    -webkit-mask-image: linear-gradient(to right, #000 0 35%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0 35%, transparent 100%);
+  }
+  .boss--tall::after { right: max(16px, calc(50vw - 640px)); }
+  .boss__label { color: var(--ink); margin: 0 0 var(--s-3); display: flex; align-items: center; gap: 10px; }
+  .boss__label::after { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: var(--boss); flex: none; }
+  .boss__title h2 { margin: 0; font-size: clamp(34px, 2vw + 18px, 46px); line-height: 1.04; text-shadow: 0 2px 30px rgb(0 0 0 / .6); }
+  .guide__head { align-items: start; margin-bottom: var(--s-5); }
+  .guide__meta { display: grid; gap: var(--s-3); max-width: 520px; justify-items: start; }
+  .guide__meta p { margin: 0; font-size: 16px; line-height: 1.5; }
+  .guide__meta > p:first-child { color: var(--ink); text-shadow: 0 1px 16px rgb(0 0 0 / .8); }
+  .guide__meta > p.muted { color: color-mix(in oklab, var(--ink) 80%, transparent); }
+
+  /* the guide: the clip on the left (7 columns), the mechanic pills and the notes on the right */
+  .guide { align-items: start; }
+  .guide__list { display: grid; gap: var(--s-3); }
+  .guide__grp { display: grid; gap: 6px; }
+  .guide__group { margin: 0; color: color-mix(in oklab, var(--boss, var(--p-accent)) 70%, white); }
+  .guide__pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .guide__tab {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: rgb(17 17 17 / .6); color: var(--ink);
+    font: 500 14px/1.2 var(--font-text); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .guide__tab:hover { border-color: color-mix(in oklab, var(--boss, #fff) 60%, transparent); }
+  .guide__tab[aria-selected="true"] { color: #111; background: color-mix(in oklab, var(--boss, #fff) 80%, white); border-color: transparent; }
+  .guide__panel { display: grid; gap: var(--s-5); }
+  .guide__panel[hidden] { display: none; }
+  .guide__gif {
+    position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg, 14px); overflow: hidden; background: #0b0b0b;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--boss, #fff) 30%, transparent), 0 30px 70px -30px rgb(0 0 0 / .9);
+  }
+  .guide__gif video, .guide__gif img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .guide__poster { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .guide__poster img { filter: saturate(.8) brightness(.7); }
+  .guide__play {
+    position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; translate: -50% -50%; border-radius: 50%;
+    display: grid; place-items: center; background: var(--p-action); color: var(--p-action-ink);
+    box-shadow: 0 0 0 10px rgb(0 0 0 / .25); transition: scale .25s ease;
+  }
+  .guide__play svg { width: 28px; height: 28px; }
+  .guide__poster:hover .guide__play { scale: 1.06; }
+  .guide__text { display: grid; gap: 10px; justify-items: start; }
+  .guide__text h3, .guide__text p { margin: 0; }
+  .guide__text p:not(.t-label) { font-size: 16px; line-height: 1.55; }
+  .guide__mission { color: color-mix(in oklab, var(--ink) 72%, transparent); }
+  button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; min-height: 44px; }
+  @media (min-width: 1024px) {
+    .guide { grid-template-rows: auto 1fr; row-gap: var(--s-5); }
+    .guide__list { grid-column: 8 / -1; grid-row: 1; position: relative; z-index: 1; }
+    .guide__panel { grid-column: 1 / -1; grid-row: 1 / span 2; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    .guide__gif { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .guide__text { grid-column: 8 / -1; grid-row: 2; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+    .guide__tab { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+  }
+  @media (max-width: 1023px) {
+    .guide.grid > *, .guide__head.grid > * { grid-column: 1 / -1; }
+    .guide { row-gap: var(--s-5); }
+    .boss--wide::before { height: 30%; opacity: calc(var(--art-o, .5) * .7); }
+    .boss--tall::before { width: 100%; height: 50%; inset: 0 0 auto 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0 30%, transparent 100%); }
+  }
+
+  /* ---------- rewards */
+  .rewards__head { align-items: start; margin-bottom: var(--s-6); }
+  .rewards__head h2, .rewards__head p { margin: 0; }
+  .rewards__row { margin-top: 0; margin-bottom: var(--s-7); font: 500 clamp(18px, 1vw + 10px, 24px)/1.2 var(--font-display); color: var(--muted); }
+  .rewards__row .mo-mq__track li::after { content: "◆"; margin-left: 1.2em; color: var(--p-accent); font-size: .6em; vertical-align: .25em; }
+  .rewards__cap { margin: 0 0 var(--s-4); }
+  .rewards__stage { margin-bottom: var(--s-8); }
+  .rewards__fin { margin-top: var(--s-8); align-items: center; }
+  .rewards__fin-text { display: grid; gap: var(--s-3); }
+  .rewards__fin-text h3, .rewards__fin-text p { margin: 0; }
+  .rewards__fin-text p:not(.t-label) { font-size: 16px; line-height: 1.55; max-width: 52ch; }
+  .rewards__mvp { margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); align-self: stretch; }
+  .rewards__mvp img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .rw-card { border-radius: var(--r-lg); background: var(--p-surface); padding: var(--s-5); box-shadow: inset 0 0 0 1px var(--line); height: 100%; }
+  .rw-card__head { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+  .rw-card__head h3 { margin: 0; font: 500 18px/1.3 var(--font-text); }
+  .rw-card__head p { margin: 2px 0 0; }
+  .ri__icon { border-radius: 8px; flex: none; background: #0d0d0d; }
+  .ri-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px var(--s-5); }
+  .ri { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: var(--s-3); font-size: 14px; line-height: 1.3; }
+  .ri .ri__icon { width: 36px; height: 36px; }
+  .ri__n { color: color-mix(in oklab, var(--p-accent) 60%, white); font-size: 13px; white-space: nowrap; }
+  .ms { display: grid; gap: 6px; }
+  .ms__row { display: grid; grid-template-columns: 104px repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .ms__lab { display: flex; align-items: center; color: var(--muted); }
+  .ms__star { display: grid; place-items: center; height: 40px; color: var(--ink); font-size: 14px; }
+  .ms__star .mono::before { content: "★ "; }
+  .ms__cell {
+    display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 8px 12px; min-height: 176px;
+    text-align: center; border-top: 1px solid var(--line);
+  }
+  .ms__row--hard .ms__cell { border-top-color: color-mix(in oklab, #c2523f 55%, transparent); }
+  .ms__cell--none { place-items: center; align-content: center; }
+  .ms__name { font-size: 12.5px; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+  .ms__n { font-size: 12px; color: color-mix(in oklab, var(--p-accent) 60%, white); }
+  @media (max-width: 1279px) { .ms__row { grid-template-columns: 88px repeat(8, minmax(0, 1fr)); } .ms__name { font-size: 11.5px; } }
+  @media (max-width: 1023px) {
+    .rewards__fin.grid > * { grid-column: 1 / -1; }
+    .rewards__mvp { margin-top: var(--s-5); }
+    .ri-list { grid-template-columns: minmax(0, 1fr); }
+  }
+  .ms-list { display: none; margin: 0; padding: 0; list-style: none; gap: var(--s-3); }
+  @media (max-width: 767px) {
+    /* a phone: a list, each star count with its rewards */
+    .ms { display: none; }
+    .ms-list { display: grid; }
+  }
+  .ms-list > li { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-3); align-items: start; }
+  .ms-list > li > div { display: grid; gap: 6px; }
+  .ms-li { display: grid; grid-template-columns: 40px 1fr; column-gap: var(--s-3); align-items: center; padding: 8px 10px; border-radius: var(--r-md); background: var(--p-surface); font-size: 14px; line-height: 1.3; }
+  .ms-li .ri__icon { grid-row: span 2; }
+  .ms-li .t-label { font-size: 11px; }
+
+  /* ---------- the video dialog */
+  .vid { width: min(1100px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--r-lg); background: #0b0b0b; color: #fff; overflow: hidden; }
+  .vid::backdrop { background: rgb(0 0 0 / .78); backdrop-filter: blur(6px); }
+  .vid__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 18px; }
+  .vid__bar p { margin: 0; }
+  .vid__frame { aspect-ratio: 16 / 9; background: #000; }
+  .vid__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* the close: the word in bronze outline on the dark footer */
+  .footer--dark .close__word { color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--p-accent) 70%, transparent); }
+  #bosses, #stages { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
+  .discord {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+    border: 1px solid var(--line-strong); color: var(--ink); font-size: 14px; justify-self: start; width: max-content;
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+  .discord svg { width: 20px; height: 20px; }
+  .discord:hover { color: #fff; background: #5865f2; border-color: #5865f2; }
+
+  /* fit notes: Unbounded runs wide, so the hero's h1 is set a step smaller than the kit's 72 */
+  .hero--frieze h1 { font-size: clamp(32px, 2.2vw + 20px, 52px); line-height: 1.06; }
+  @media (max-width: 639px) {
+    .hero--frieze h1 { font-size: 28px; }
+    main h2, .boss__title h2 { font-size: 26px; }
+    main h3, .guide__text h3 { font-size: 20px; }
+    .mode__stats .t-stat { font-size: 24px; }
+    .guide__tab { min-height: 44px; }
+    .hero--frieze .hero__stage.frieze { aspect-ratio: 3 / 2.7; }
+    .nav__logo { font-size: 15px; min-width: 0; }
+  }
+  @media (max-width: 359px) {
+    .nav__logo { font-size: 13px; gap: 6px; }
+  }
+  .rewards__row { overflow: clip; margin-inline: calc(50% - 50vw); padding-inline: 0; }
+  .mode__shot { margin-bottom: var(--s-7); }
+  @media (max-width: 639px) {
+    .mode .mode-rows li p, .rw-card__head p { display: none; }
+    .mode__rules li { font-size: 15px; }
+    .mode .mode-rows > li { padding-block: 4px; min-height: 0; }
+    .mode__rules { gap: var(--s-3); }
+    .mode__head .t-lead { font-size: 16px; }
+    .mode__head { margin-bottom: var(--s-5); }
+    .mode__shot { margin-bottom: var(--s-5); }
+    .ri-list { gap: 2px; } .rw-card { padding: var(--s-4); }
+    .ms-li { padding: 6px 8px; font-size: 12.5px; }
+    .ms-list > li > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ms-li { grid-template-columns: 32px 1fr; } .ms-li .ri__icon { width: 32px; height: 32px; }
+    .rewards__row { margin-bottom: var(--s-5); }
+  }
+  
+  /* the stage reward table */
+  .rt { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .rt th, .rt td { padding: 10px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+  .rt thead th { border-top: 0; color: var(--muted); font-size: 14px; padding-top: 0; }
+  .rt th[scope="row"], .rt thead th:first-child { width: 46%; }
+  .rt td { width: 27%; color: color-mix(in oklab, var(--p-accent) 60%, white); font-size: 14px; }
+  .rt__item, .rt__head { display: inline-flex; align-items: center; gap: var(--s-3); }
+  .rt__head { color: var(--ink); }
+  @media (max-width: 639px) { .rt { font-size: 13.5px; } .rt td { width: 24%; font-size: 12.5px; } .rt__item .ri__icon { width: 28px; height: 28px; } .rt__head .ri__icon { display: none; } }
+  @media (max-width: 359px) { .nav__logo .mark { display: none; } .nav__logo { font-family: var(--font-text); } }
+  @media (min-width: 640px) and (max-width: 1279px) { .mode__mini { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .mode .mode-rows li p { display: none; } .mode__rules li { font-size: 15px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .rewards__mvp { aspect-ratio: 16 / 7; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .rewards__mvp { max-height: 300px; } .rewards__stage, .rewards__fin { margin-block: var(--s-6); } }
+  @media (max-width: 639px) { .rewards { --hm: 3; } }
+
+</style>
 </head>
 <body>
-<p>Открываем гайд… <a href="site/">Перейти к сайту</a></p>
-<script>location.replace('site/' + location.hash)</script>
+<!-- type: software (site-kind gaming): a fan guide to the Lost Ark event «Эхо погибели» (RU server), in Russian.
+     deal: hero product (the stage holds the six bosses' key art as one frieze), nav-centre, close-word, footer-dark (the sand statement read as a stray light block at the end of a dark guide),
+     rhythm space, buttons solid, mark dots; palette lunar-grey-bronze (the game's own UI is near-black with bronze and gold;
+     the first palette's safety orange fought the gold key art), type archivo dealt, set in Unbounded + Onest
+     (the same wide-display role, both with Cyrillic; Archivo has none). moments: liquid-type on the close word (the dealt marquee-row was dropped: the layout checks read its clipped row as a half-cut carousel). -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Эхо погибели</a>
+    <nav class="nav__links" aria-label="Главное меню">
+      <div class="nav__item"><a class="nav__link" href="#mode">Режим</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stages">Этапы</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rewards">Награды</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#bosses">Выбрать босса</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--product hero--frieze" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Эхо погибели в Lost Ark: гайд по боссам</h1>
+          <p class="hero__lead">Шесть боссов русского сервера и 18 испытаний: гифки боя, разбор и видео к каждому этапу. Идёт с 18 ноября по 13 января.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#bosses">Выбрать босса</a><a class="btn btn--secondary" href="#rewards">Смотреть награды</a></div>
+      </div>
+      <div class="hero__stage frieze" id="bosses">
+        <a class="frieze__item" href="#sentinel" style="--boss: #9ec0e6"><img src="assets/img/boss/f-sentinel.jpg" width="400" height="450" alt="Страж святилища: Великокрылый грифон" style="--pos: 50% 30%" fetchpriority="high" decoding="async" data-source="client" data-subject="Великокрылый грифон, арт"><span class="frieze__tag"><span class="mono">01</span>Страж святилища</span></a>
+        <a class="frieze__item" href="#morphe" style="--boss: #7c9fe8"><img src="assets/img/boss/f-morphe.jpg" width="400" height="425" alt="Шёпот желания: Морфаз" style="--pos: 50% 25%" fetchpriority="high" decoding="async" data-source="client" data-subject="Морфаз, арт"><span class="frieze__tag"><span class="mono">02</span>Шёпот желания</span></a>
+        <a class="frieze__item" href="#prokel" style="--boss: #8ab4d8"><img src="assets/img/boss/f-prokel.jpg" width="320" height="560" alt="Рыцарь кошмара: Прокеон" style="--pos: 50% 20%" fetchpriority="high" decoding="async" data-source="client" data-subject="Прокеон, арт"><span class="frieze__tag"><span class="mono">03</span>Рыцарь кошмара</span></a>
+        <a class="frieze__item" href="#ashtarot" style="--boss: #b9c8d8"><img src="assets/img/boss/f-ashtarot.jpg" width="320" height="560" alt="Пленница грёз: Ашерат" style="--pos: 50% 18%" loading="eager" decoding="async" data-source="client" data-subject="Ашерат, арт"><span class="frieze__tag"><span class="mono">04</span>Пленница грёз</span></a>
+        <a class="frieze__item" href="#firehorn" style="--boss: #e8743f"><img src="assets/img/boss/f-firehorn.jpg" width="320" height="560" alt="Пламя ярости: Firehorn" style="--pos: 50% 22%" loading="eager" decoding="async" data-source="client" data-subject="Firehorn, арт"><span class="frieze__tag"><span class="mono">05</span>Пламя ярости</span></a>
+        <a class="frieze__item" href="#lauriel" style="--boss: #e2bd6e"><img src="assets/img/boss/f-lauriel.jpg" width="320" height="560" alt="Служитель вечности: Лауриэль" style="--pos: 50% 20%" loading="eager" decoding="async" data-source="client" data-subject="Лауриэль, арт"><span class="frieze__tag"><span class="mono">06</span>Служитель вечности</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section mode" id="mode" aria-labelledby="mode-h" style="--h: 2">
+    <div class="wrap">
+      <div class="grid mode__head">
+        <h2 class="span-7" id="mode-h">Как устроен режим. <span class="muted">Шесть этапов, по одному в неделю.</span></h2>
+        <p class="span-5 start-8 t-lead">Окно события открывает кнопка «Эхо погибели» у мини-карты, она появляется с 1730 уровня снаряжения. Этап открывается в среду после работ и только когда пройден предыдущий.</p>
+      </div>
+      <figure class="mode__shot">
+        <picture><source media="(max-width: 639px)" srcset="assets/img/shots/ru-ui-phone.jpg" width="900" height="680"><img src="assets/img/shots/ru-ui-2048.jpg" srcset="assets/img/shots/ru-ui-1024.jpg 1024w, assets/img/shots/ru-ui-2048.jpg 2048w" sizes="(min-width: 1440px) 1280px, 92vw" width="2048" height="1046" loading="lazy" decoding="async" alt="Окно «Эхо погибели» в русском клиенте: шесть этапов от Стража святилища до Служителя вечности, выбор сложности и шкала наград за испытания" data-source="client" data-subject="Окно события, русский клиент"></picture>
+      </figure>
+      <div class="grid grid--top mode__body">
+        <ol class="rows mode-rows span-6" id="stages">
+          <li><a class="rows__name" href="#sentinel">1. Страж святилища</a><span class="rows__value">18 ноября</span><p>Великокрылый грифон. Прервать удар, копьё, пять Ударов погибели.</p></li>
+          <li><a class="rows__name" href="#morphe">2. Шёпот желания</a><span class="rows__value">25 ноября</span><p>Морфаз. Зоны наоборот, связь группы, смертельный удар.</p></li>
+          <li><a class="rows__name" href="#prokel">3. Рыцарь кошмара</a><span class="rows__value">2 декабря</span><p>Прокеон. Заморозка, клинки клонов, блок после вспышки.</p></li>
+          <li><a class="rows__name" href="#ashtarot">4. Пленница грёз</a><span class="rows__value">9 декабря</span><p>Ашерат. Совместные контратаки и глаз Медузы.</p></li>
+          <li><a class="rows__name" href="#firehorn">5. Пламя ярости</a><span class="rows__value">16 декабря</span><p>Firehorn. Фаза со столбом и лужи метеоров.</p></li>
+          <li><a class="rows__name" href="#lauriel">6. Служитель вечности</a><span class="rows__value">23 декабря</span><p>Лауриэль. Бафф света на весь бой.</p></li>
+        </ol>
+        <div class="span-5 start-8 stack-6">
+          <dl class="stats mode__stats">
+            <div class="stat"><dt class="t-small muted">обычная сложность</dt><dd class="t-stat">1730</dd></div>
+            <div class="stat"><dt class="t-small muted">героическая</dt><dd class="t-stat">1770</dd></div>
+            <div class="stat"><dt class="t-small muted">испытаний на Наследие</dt><dd class="t-stat">18</dd></div>
+            <div class="stat"><dt class="t-small muted">игрока в группе</dt><dd class="t-stat">4</dd></div>
+          </dl>
+          <ul class="mode__rules">
+            <li>Попыток сколько угодно, бой можно перезапустить. Ярости и вайпа нет, воскрешение бесплатное.</li>
+            <li>Испытание, выполненное на героической сложности, засчитывается и на обычной.</li>
+            <li>Испытания общие на Наследие, награда за этап выдаётся каждому персонажу один раз.</li>
+            <li>«Удар погибели» выдаёт фиолетовая вспышка, как перед контратакой. Под него нельзя попадать в третьем испытании каждого босса.</li>
+          </ul>
+          <figure class="mode__mini"><img src="assets/img/shots/ru-minimap.jpg" width="852" height="485" loading="lazy" decoding="async" alt="Кнопка «Эхо погибели» слева от мини-карты в русском клиенте" data-source="client" data-subject="Кнопка у мини-карты"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section boss boss--wide" id="sentinel" aria-labelledby="sentinel-h" data-num="01"
+    style="--boss: #9ec0e6; --hm: 1; --art: url('assets/img/boss/bg-sentinel.jpg'); --pos: 50% 30%; --art-o: .5">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 1 · Великокрылый грифон · с 18 ноября</p>
+          <h2 id="sentinel-h">Страж святилища</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Знакомый по Кайангелу грифон. Первые два испытания обычно закрываются сами по ходу боя, всё решает третье: пять видов «Удара погибели».</p>
+          
+          <button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Страж святилища"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="sentinel-0-t" aria-controls="sentinel-0" aria-selected="false" tabindex="-1">50 полос: прервать удар</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="sentinel-1-t" aria-controls="sentinel-1" aria-selected="false" tabindex="-1">Копьё и заточение</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="sentinel-2-t" aria-controls="sentinel-2" aria-selected="true">Два взмаха и блок</button><button class="guide__tab" type="button" role="tab" id="sentinel-3-t" aria-controls="sentinel-3" aria-selected="false" tabindex="-1">Фиолетовое или синее свечение</button><button class="guide__tab" type="button" role="tab" id="sentinel-4-t" aria-controls="sentinel-4" aria-selected="false" tabindex="-1">Похищение с воздуха</button><button class="guide__tab" type="button" role="tab" id="sentinel-5-t" aria-controls="sentinel-5" aria-selected="false" tabindex="-1">Удар крылом по цели</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-0" aria-labelledby="sentinel-0-t" hidden><div class="guide__gif span-7"><button class="guide__poster" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд" aria-label="Смотреть видеогайд: Страж святилища"><img src="https://i.ytimg.com/vi/V6aGpKThAiY/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="Кадр видеогайда по этапу «Страж святилища»" data-source="youtube" data-subject="Страж святилища video"><span class="guide__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Прервать удар грифона</p><h3>50 полос: прервать удар</h3><p>На 50 полосах здоровья грифон взлетает, садится в центр арены и копит силу. Сбейте зарядку ошеломлением, пока она не закончилась: одного успеха хватает на испытание.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-1" aria-labelledby="sentinel-1-t" hidden><div class="guide__gif span-7"><button class="guide__poster" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд" aria-label="Смотреть видеогайд: Страж святилища"><img src="https://i.ytimg.com/vi/V6aGpKThAiY/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="Кадр видеогайда по этапу «Страж святилища»" data-source="youtube" data-subject="Страж святилища video"><span class="guide__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Избежать Преследующего копья</p><h3>Копьё и заточение</h3><p>Периодические удары «Преследующего копья» не должны задеть никого из четверых. Когда грифон ревёт, он запирает одного игрока: освободите его сразу. Затем метка ложится на одного из трёх остальных, и грифон бросается на него.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-2" aria-labelledby="sentinel-2-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/sentinel-0.jpg" width="800" height="458" aria-label="Страж святилища: два взмаха и блок, запись боя" data-source="inven" data-subject="Страж святилища Два взмаха и блок"><source src="assets/clips/sentinel-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Два взмаха и блок</h3><p>Два взмаха крыльями вперёд, первый только сбивает, затем удар. Блокируйте именно удар и смотрите туда, куда грифон бьёт. Окно короткое: на этом паттерне группы ошибаются чаще всего.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-3" aria-labelledby="sentinel-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/sentinel-1.jpg" width="800" height="458" aria-label="Страж святилища: фиолетовое или синее свечение, запись боя" data-source="inven" data-subject="Страж святилища Фиолетовое или синее свечение"><source src="assets/clips/sentinel-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Фиолетовое или синее свечение</h3><p>Грифон приседает и светится. Фиолетовый свет: перестаньте бить, это контратака. Синий: сбивайте его ошеломлением. Если контратака всё же сработала, перекройте её остановкой времени, испытание не провалится.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-4" aria-labelledby="sentinel-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/sentinel-2.jpg" width="800" height="458" aria-label="Страж святилища: похищение с воздуха, запись боя" data-source="inven" data-subject="Страж святилища Похищение с воздуха"><source src="assets/clips/sentinel-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Похищение с воздуха</h3><p>Грифон взлетает и ведёт за игроком синий круг, потом пикирует, чтобы схватить. Уйдите из круга. Приземляется он в точку захвата: стойте на ней, урона там нет.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="sentinel-5" aria-labelledby="sentinel-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/sentinel-3.jpg" width="800" height="458" aria-label="Страж святилища: удар крылом по цели, запись боя" data-source="inven" data-subject="Страж святилища Удар крылом по цели"><source src="assets/clips/sentinel-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Удар крылом по цели</h3><p>Грифон выбирает цель и бьёт крылом. Остальные трое уходят ему за спину. Цель понемногу ведёт босса, пока тот не зафиксирует направление, и в этот момент отходит вбок.</p><button class="link" type="button" data-video="V6aGpKThAiY" data-title="Страж святилища: видеогайд">Смотреть видеогайд</button></div></div></div>
+    </div>
+  </section>
+  <section class="section boss boss--wide boss--flip" id="morphe" aria-labelledby="morphe-h" data-num="02"
+    style="--boss: #7c9fe8; --hm: 1; --art: url('assets/img/boss/bg-morphe.jpg'); --pos: 50% 25%; --art-o: .5">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 2 · Морфаз · с 25 ноября</p>
+          <h2 id="morphe-h">Шёпот желания</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Сложнее грифона, но проще, чем кажется, если знать одно правило: у Морфаза все фиолетовые зоны наоборот, безопасно там, где у других боссов опасно.</p>
+          
+          <button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Шёпот желания"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="morphe-0-t" aria-controls="morphe-0" aria-selected="true">Зоны наоборот</button><button class="guide__tab" type="button" role="tab" id="morphe-1-t" aria-controls="morphe-1" aria-selected="false" tabindex="-1">50 полос: центр</button><button class="guide__tab" type="button" role="tab" id="morphe-2-t" aria-controls="morphe-2" aria-selected="false" tabindex="-1">Сфера, вихрь и щит</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="morphe-3-t" aria-controls="morphe-3" aria-selected="false" tabindex="-1">Связь четверых</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="morphe-4-t" aria-controls="morphe-4" aria-selected="false" tabindex="-1">Удержание парирования</button><button class="guide__tab" type="button" role="tab" id="morphe-5-t" aria-controls="morphe-5" aria-selected="false" tabindex="-1">Смертельный удар</button><button class="guide__tab" type="button" role="tab" id="morphe-6-t" aria-controls="morphe-6" aria-selected="false" tabindex="-1">Удар с высоты</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-0" aria-labelledby="morphe-0-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-0.jpg" width="800" height="458" aria-label="Шёпот желания: зоны наоборот, запись боя" data-source="inven" data-subject="Шёпот желания Зоны наоборот"><source src="assets/clips/morphe-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Сбить Морфаза под щитом</p><h3>Зоны наоборот</h3><p>Главное правило боя. Фиолетовая заливка у Морфаза отмечает безопасное место, а не опасное. Привычка уходить из цвета здесь убивает.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-1" aria-labelledby="morphe-1-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-1.jpg" width="800" height="458" aria-label="Шёпот желания: 50 полос: центр, запись боя" data-source="inven" data-subject="Шёпот желания 50 полос: центр"><source src="assets/clips/morphe-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Сбить Морфаза под щитом</p><h3>50 полос: центр</h3><p>На 50 полосах Морфаз уходит в центр. Встаньте в узкую безопасную зону и переждите взрыв, как на записи.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-2" aria-labelledby="morphe-2-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-2.jpg" width="800" height="458" aria-label="Шёпот желания: сфера, вихрь и щит, запись боя" data-source="inven" data-subject="Шёпот желания Сфера, вихрь и щит"><source src="assets/clips/morphe-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Сбить Морфаза под щитом</p><h3>Сфера, вихрь и щит</h3><p>Из центра выходит сфера: уведите её к краю, у босса остаётся очень болезненная зона. Подберите сферу и сделайте четыре шага по направлению вихря. Это даёт щит, с ним можно встать в зону и сбить Морфаза. Успешное ошеломление закрывает испытание.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-3" aria-labelledby="morphe-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-3.jpg" width="800" height="458" aria-label="Шёпот желания: связь четверых, запись боя" data-source="inven" data-subject="Шёпот желания Связь четверых"><source src="assets/clips/morphe-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Не разорвать связь группы</p><h3>Связь четверых</h3><p>До нуля полос Морфаз дважды связывает всю группу. Разорванная связь уже не восстановится, так что после баффа держитесь вместе в зоне, пока не кончится шкала.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-4" aria-labelledby="morphe-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-4.jpg" width="800" height="458" aria-label="Шёпот желания: удержание парирования, запись боя" data-source="inven" data-subject="Шёпот желания Удержание парирования"><source src="assets/clips/morphe-4.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Удержание парирования</h3><p>Первый «Удар погибели». Зажмите парирование, как только увидите вспышку или замах вниз: окно щедрое. После удара появляется контратака, бейте.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-5" aria-labelledby="morphe-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-5.jpg" width="800" height="458" aria-label="Шёпот желания: смертельный удар, запись боя" data-source="inven" data-subject="Шёпот желания Смертельный удар"><source src="assets/clips/morphe-5.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Смертельный удар</h3><p>Убивает с одного попадания. Зона мелькает на долю секунды перед ударом: смотрите на неё и уходите в сторону.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div><div class="guide__panel grid" role="tabpanel" id="morphe-6" aria-labelledby="morphe-6-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/morphe-6.jpg" width="800" height="458" aria-label="Шёпот желания: удар с высоты, запись боя" data-source="inven" data-subject="Шёпот желания Удар с высоты"><source src="assets/clips/morphe-6.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Удара погибели</p><h3>Удар с высоты</h3><p>Морфаз взлетает и падает на игроков. Самый простой из трёх: отойдите от места, куда он целится.</p><button class="link" type="button" data-video="5z1UujuZ8CY" data-title="Шёпот желания: видеогайд">Смотреть видеогайд</button></div></div></div>
+    </div>
+  </section>
+  <section class="section boss boss--tall" id="prokel" aria-labelledby="prokel-h" data-num="03"
+    style="--boss: #8ab4d8; --hm: 1; --art: url('assets/img/boss/bg-prokel.jpg'); --pos: 50% 20%; --art-o: .5">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 3 · Прокеон · с 2 декабря</p>
+          <h2 id="prokel-h">Рыцарь кошмара</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Самый трудный из шести. Каждое испытание по отдельности проходится легко, все три за один заход уже нет.</p>
+          <p class="muted">Боевой предмет: Камень остановки времени: снимает заморозку на 75 полосах.</p>
+          <button class="link" type="button" data-video="cK0QfpGBDF8" data-title="Рыцарь кошмара: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Рыцарь кошмара"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="prokel-0-t" aria-controls="prokel-0" aria-selected="true">75 полос: заморозка</button><button class="guide__tab" type="button" role="tab" id="prokel-1-t" aria-controls="prokel-1" aria-selected="false" tabindex="-1">25 полос: клинки клонов</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="prokel-2-t" aria-controls="prokel-2" aria-selected="false" tabindex="-1">50 полос: круг вокруг босса</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="prokel-3-t" aria-controls="prokel-3" aria-selected="false" tabindex="-1">Удар на 270° вперёд</button><button class="guide__tab" type="button" role="tab" id="prokel-4-t" aria-controls="prokel-4" aria-selected="false" tabindex="-1">Копья с клонами</button><button class="guide__tab" type="button" role="tab" id="prokel-5-t" aria-controls="prokel-5" aria-selected="false" tabindex="-1">Две полосы и блок</button><button class="guide__tab" type="button" role="tab" id="prokel-6-t" aria-controls="prokel-6" aria-selected="false" tabindex="-1">Рывок с разворотом</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-0" aria-labelledby="prokel-0-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-0.jpg" width="800" height="458" aria-label="Рыцарь кошмара: 75 полос: заморозка, запись боя" data-source="inven" data-subject="Рыцарь кошмара 75 полос: заморозка"><source src="assets/clips/prokel-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Не попасть под удары на 75 и 25 полосах</p><h3>75 полос: заморозка</h3><p>Прокеон поднимает руку, полную ледяной энергии. Примерно через 3,5 секунды жмите пробел или заранее включите остановку времени. Замёрзших он добивает, уходя в центр, всем остальным этот рывок ничего не делает: это окно для урона.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="29" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 0:29</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-1" aria-labelledby="prokel-1-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-1.jpg" width="800" height="458" aria-label="Рыцарь кошмара: 25 полос: клинки клонов, запись боя" data-source="inven" data-subject="Рыцарь кошмара 25 полос: клинки клонов"><source src="assets/clips/prokel-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Не попасть под удары на 75 и 25 полосах</p><h3>25 полос: клинки клонов</h3><p>Прокеон и клоны направляют мечи на игроков и бьют рывком. Удар основного тела накладывает страх, удар клона только оглушает. Остановка времени и пробуждение не спасают: страх всё равно ловится, все рывки нужно обойти.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="68" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 1:08</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-2" aria-labelledby="prokel-2-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-2.jpg" width="800" height="458" aria-label="Рыцарь кошмара: 50 полос: круг вокруг босса, запись боя" data-source="inven" data-subject="Рыцарь кошмара 50 полос: круг вокруг босса"><source src="assets/clips/prokel-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Не набрать 4 стака за кругом</p><h3>50 полос: круг вокруг босса</h3><p>На 50 полосах Прокеон встаёт в центр, вокруг появляется круг. Кто выходит или кого выталкивает за край, получает стак сонного поглощения; на четвёртом стаке испытание провалено.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="101" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 1:41</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-3" aria-labelledby="prokel-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-3.jpg" width="800" height="458" aria-label="Рыцарь кошмара: удар на 270° вперёд, запись боя" data-source="inven" data-subject="Рыцарь кошмара Удар на 270° вперёд"><source src="assets/clips/prokel-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Удар на 270° вперёд</h3><p>Огромный сектор на три четверти круга перед боссом. Безопасна только спина: уходите ему за спину, как только видите фиолетовую вспышку.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="130" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 2:10</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-4" aria-labelledby="prokel-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-4.jpg" width="800" height="458" aria-label="Рыцарь кошмара: копья с клонами, запись боя" data-source="inven" data-subject="Рыцарь кошмара Копья с клонами"><source src="assets/clips/prokel-4.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Копья с клонами</h3><p>Прокеон и клоны целятся копьями в игроков. Убивают и копьё основного тела, и копья клонов, так что смещайтесь с линии каждого.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="147" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 2:27</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-5" aria-labelledby="prokel-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-5.jpg" width="800" height="458" aria-label="Рыцарь кошмара: две полосы и блок, запись боя" data-source="inven" data-subject="Рыцарь кошмара Две полосы и блок"><source src="assets/clips/prokel-5.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Две полосы и блок</h3><p>Две прямоугольные атаки, бросок копья в случайного игрока, затем взрыв по всему полю. Его нужно заблокировать через секунду после вспышки. Кого задел луч, тот лежит и заблокировать уже не может.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="157" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 2:37</button></div></div><div class="guide__panel grid" role="tabpanel" id="prokel-6" aria-labelledby="prokel-6-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/prokel-6.jpg" width="800" height="458" aria-label="Рыцарь кошмара: рывок с разворотом, запись боя" data-source="inven" data-subject="Рыцарь кошмара Рывок с разворотом"><source src="assets/clips/prokel-6.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Рывок с разворотом</h3><p>Рывок с мечом по одной стороне, затем обратный проход по другой. Сторону выдаёт клинок: меч справа, значит, бьёт справа. На обратном пути удар всегда с противоположной стороны.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="190" data-title="Рыцарь кошмара: видеогайд">Смотреть в видео с 3:10</button></div></div></div>
+    </div>
+  </section>
+  <section class="section boss boss--tall boss--flip" id="ashtarot" aria-labelledby="ashtarot-h" data-num="04"
+    style="--boss: #b9c8d8; --hm: 1; --art: url('assets/img/boss/bg-ashtarot.jpg'); --pos: 50% 18%; --art-o: .5">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 4 · Ашерат · с 9 декабря</p>
+          <h2 id="ashtarot-h">Пленница грёз</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Проще, чем выглядит: по сложности как Морфаз. Решают контратаки и взгляд на нужного игрока.</p>
+          
+          <button class="link" type="button" data-video="cK0QfpGBDF8" data-title="Пленница грёз: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Пленница грёз"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="ashtarot-0-t" aria-controls="ashtarot-0" aria-selected="true">Совместная контратака</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="ashtarot-1-t" aria-controls="ashtarot-1" aria-selected="false" tabindex="-1">Синий и красный глаз</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="ashtarot-2-t" aria-controls="ashtarot-2" aria-selected="false" tabindex="-1">Внутрь, затем наружу</button><button class="guide__tab" type="button" role="tab" id="ashtarot-3-t" aria-controls="ashtarot-3" aria-selected="false" tabindex="-1">Наружу, затем внутрь</button><button class="guide__tab" type="button" role="tab" id="ashtarot-4-t" aria-controls="ashtarot-4" aria-selected="false" tabindex="-1">Бумеранг и контратака</button><button class="guide__tab" type="button" role="tab" id="ashtarot-5-t" aria-controls="ashtarot-5" aria-selected="false" tabindex="-1">Медуза, лужи и контратака</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-0" aria-labelledby="ashtarot-0-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-0.jpg" width="800" height="458" aria-label="Пленница грёз: совместная контратака, запись боя" data-source="inven" data-subject="Пленница грёз Совместная контратака"><source src="assets/clips/ashtarot-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Три успешные совместные контратаки</p><h3>Совместная контратака</h3><p>С каждым паттерном Ашерат копит дебафф «красный меч». На пятом стаке гарантированно идёт совместная контратака. Вариантов четыре: удержание с притяжением, клоны в четыре стороны, обруч с телепортом к игроку с агро, обруч клона, а затем основного тела. Нужно три успеха из любых.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="251" data-title="Пленница грёз: видеогайд">Смотреть в видео с 4:11</button></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-1" aria-labelledby="ashtarot-1-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-1.jpg" width="800" height="458" aria-label="Пленница грёз: синий и красный глаз, запись боя" data-source="inven" data-subject="Пленница грёз Синий и красный глаз"><source src="assets/clips/ashtarot-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Не окаменеть от глаза Медузы</p><h3>Синий и красный глаз</h3><p>Примерно раз в минуту над случайным игроком появляется шар. Синий, волны сходятся внутрь: трое остальных смотрят на него. Красный, волны расходятся: все отворачиваются. Ошибка означает окаменение.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="323" data-title="Пленница грёз: видеогайд">Смотреть в видео с 5:23</button></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-2" aria-labelledby="ashtarot-2-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-2.jpg" width="800" height="458" aria-label="Пленница грёз: внутрь, затем наружу, запись боя" data-source="inven" data-subject="Пленница грёз Внутрь, затем наружу"><source src="assets/clips/ashtarot-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Ударов погибели и контратаковать</p><h3>Внутрь, затем наружу</h3><p>Зона окрашена по внешнему краю, а центр чистый: стойте внутри. Сразу после этого копья бьют в центр, и нужно выйти.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="381" data-title="Пленница грёз: видеогайд">Смотреть в видео с 6:21</button></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-3" aria-labelledby="ashtarot-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-3.jpg" width="800" height="458" aria-label="Пленница грёз: наружу, затем внутрь, запись боя" data-source="inven" data-subject="Пленница грёз Наружу, затем внутрь"><source src="assets/clips/ashtarot-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Ударов погибели и контратаковать</p><h3>Наружу, затем внутрь</h3><p>Если в зону уходит эффект, центр опасен: выйдите наружу, затем вернитесь, увернувшись от второй волны.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="384" data-title="Пленница грёз: видеогайд">Смотреть в видео с 6:24</button></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-4" aria-labelledby="ashtarot-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-4.jpg" width="800" height="458" aria-label="Пленница грёз: бумеранг и контратака, запись боя" data-source="inven" data-subject="Пленница грёз Бумеранг и контратака"><source src="assets/clips/ashtarot-4.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Ударов погибели и контратаковать</p><h3>Бумеранг и контратака</h3><p>Вспышка, бумеранг идёт по внешнему кругу. Прижмитесь к боссу и сразу после удара контратакуйте. Агро часто меняется, держите босса в поле зрения.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="408" data-title="Пленница грёз: видеогайд">Смотреть в видео с 6:48</button></div></div><div class="guide__panel grid" role="tabpanel" id="ashtarot-5" aria-labelledby="ashtarot-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/ashtarot-5.jpg" width="800" height="458" aria-label="Пленница грёз: медуза, лужи и контратака, запись боя" data-source="inven" data-subject="Пленница грёз Медуза, лужи и контратака"><source src="assets/clips/ashtarot-5.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать Ударов погибели и контратаковать</p><h3>Медуза, лужи и контратака</h3><p>Три цикла Медузы с лужами-темницами. Расходящийся глаз значит отвернуться, сходящийся значит смотреть. Лужи обходите, в конце контратака.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="417" data-title="Пленница грёз: видеогайд">Смотреть в видео с 6:57</button></div></div></div>
+    </div>
+  </section>
+  <section class="section boss boss--tall" id="firehorn" aria-labelledby="firehorn-h" data-num="05"
+    style="--boss: #e8743f; --hm: 1; --art: url('assets/img/boss/bg-firehorn.jpg'); --pos: 50% 22%; --art-o: .5">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 5 · Firehorn · с 16 декабря</p>
+          <h2 id="firehorn-h">Пламя ярости</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Когда-то лёгкий рейд, здесь его делает трудным третье испытание: пять Ударов погибели, часть из них очень быстрые.</p>
+          
+          <button class="link" type="button" data-video="cK0QfpGBDF8" data-title="Пламя ярости: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Пламя ярости"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="firehorn-0-t" aria-controls="firehorn-0" aria-selected="true">60 полос: столб</button><button class="guide__tab" type="button" role="tab" id="firehorn-1-t" aria-controls="firehorn-1" aria-selected="false" tabindex="-1">Серии под блок</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="firehorn-2-t" aria-controls="firehorn-2" aria-selected="false" tabindex="-1">Метеоры и лужи</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="firehorn-3-t" aria-controls="firehorn-3" aria-selected="false" tabindex="-1">Захват рогом</button><button class="guide__tab" type="button" role="tab" id="firehorn-4-t" aria-controls="firehorn-4" aria-selected="false" tabindex="-1">Таран</button><button class="guide__tab" type="button" role="tab" id="firehorn-5-t" aria-controls="firehorn-5" aria-selected="false" tabindex="-1">Три прыжка</button><button class="guide__tab" type="button" role="tab" id="firehorn-6-t" aria-controls="firehorn-6" aria-selected="false" tabindex="-1">Двойной конус</button><button class="guide__tab" type="button" role="tab" id="firehorn-7-t" aria-controls="firehorn-7" aria-selected="false" tabindex="-1">Вращение и шаг внутрь</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-0" aria-labelledby="firehorn-0-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-0.jpg" width="800" height="458" aria-label="Пламя ярости: 60 полос: столб, запись боя" data-source="inven" data-subject="Пламя ярости 60 полос: столб"><source src="assets/clips/firehorn-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Сбить фазу со столбом на 60 полосах без урона</p><h3>60 полос: столб</h3><p>Firehorn встаёт и хватает столб. Размахи медленные: отойдите, когда он замахивается, бейте, когда удар прошёл. Сбейте фазу, ни разу не получив урон.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="464" data-title="Пламя ярости: видеогайд">Смотреть в видео с 7:44</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-1" aria-labelledby="firehorn-1-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-1.jpg" width="800" height="458" aria-label="Пламя ярости: серии под блок, запись боя" data-source="inven" data-subject="Пламя ярости Серии под блок"><source src="assets/clips/firehorn-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Сбить фазу со столбом на 60 полосах без урона</p><h3>Серии под блок</h3><p>В фазе со столбом две атаки нужно заблокировать. Четыре вспышки подряд: можно уйти ему за спину, но он быстро разворачивается, надёжнее блок.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="510" data-title="Пламя ярости: видеогайд">Смотреть в видео с 8:30</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-2" aria-labelledby="firehorn-2-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-2.jpg" width="800" height="458" aria-label="Пламя ярости: метеоры и лужи, запись боя" data-source="inven" data-subject="Пламя ярости Метеоры и лужи"><source src="assets/clips/firehorn-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Не наступить в горящие лужи метеоров</p><h3>Метеоры и лужи</h3><p>Примерно через минуту после начала Firehorn бьёт себя в грудь и сбивает всех с ног, затем падают метеоры. Горящие лужи остаются на полу: не наступайте в них до конца боя.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="543" data-title="Пламя ярости: видеогайд">Смотреть в видео с 9:03</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-3" aria-labelledby="firehorn-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-3.jpg" width="800" height="458" aria-label="Пламя ярости: захват рогом, запись боя" data-source="inven" data-subject="Пламя ярости Захват рогом"><source src="assets/clips/firehorn-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать пяти Ударов погибели</p><h3>Захват рогом</h3><p>Вспышка, бросок вперёд и захват. Схваченного освобождает контратака, но лучше не попадаться. После 60 полос паттерн ускоряется.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="610" data-title="Пламя ярости: видеогайд">Смотреть в видео с 10:10</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-4" aria-labelledby="firehorn-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-4.jpg" width="800" height="458" aria-label="Пламя ярости: таран, запись боя" data-source="inven" data-subject="Пламя ярости Таран"><source src="assets/clips/firehorn-4.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать пяти Ударов погибели</p><h3>Таран</h3><p>Firehorn выставляет руку и бросается вперёд. Просто не стойте перед ним, замах видно заранее.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="655" data-title="Пламя ярости: видеогайд">Смотреть в видео с 10:55</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-5" aria-labelledby="firehorn-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-5.jpg" width="800" height="458" aria-label="Пламя ярости: три прыжка, запись боя" data-source="inven" data-subject="Пламя ярости Три прыжка"><source src="assets/clips/firehorn-5.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать пяти Ударов погибели</p><h3>Три прыжка</h3><p>Три прыжка с лужами, затем удар по большой зоне. Безопасно внутри, там, где он приземлился. Отходите понемногу, не выбегая за край.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="662" data-title="Пламя ярости: видеогайд">Смотреть в видео с 11:02</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-6" aria-labelledby="firehorn-6-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-6.jpg" width="800" height="458" aria-label="Пламя ярости: двойной конус, запись боя" data-source="inven" data-subject="Пламя ярости Двойной конус"><source src="assets/clips/firehorn-6.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать пяти Ударов погибели</p><h3>Двойной конус</h3><p>Два удара конусом вперёд. Вплотную к боссу тоже не безопасно: держите дистанцию, но не перед мордой.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="694" data-title="Пламя ярости: видеогайд">Смотреть в видео с 11:34</button></div></div><div class="guide__panel grid" role="tabpanel" id="firehorn-7" aria-labelledby="firehorn-7-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/firehorn-7.jpg" width="800" height="458" aria-label="Пламя ярости: вращение и шаг внутрь, запись боя" data-source="inven" data-subject="Пламя ярости Вращение и шаг внутрь"><source src="assets/clips/firehorn-7.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать пяти Ударов погибели</p><h3>Вращение и шаг внутрь</h3><p>Один оборот, затем вспышка. Увернувшись от оборота, сразу бегите к боссу: снаружи не безопасно.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="712" data-title="Пламя ярости: видеогайд">Смотреть в видео с 11:52</button></div></div></div>
+    </div>
+  </section>
+  <section class="section boss boss--wide boss--flip" id="lauriel" aria-labelledby="lauriel-h" data-num="06"
+    style="--boss: #e2bd6e; --hm: 1; --art: url('assets/img/boss/bg-lauriel.jpg'); --pos: 50% 20%; --art-o: .36">
+    <div class="wrap">
+      <div class="grid guide__head">
+        <div class="span-7 boss__title">
+          <p class="t-label boss__label">Этап 6 · Лауриэль · с 23 декабря</p>
+          <h2 id="lauriel-h">Служитель вечности</h2>
+        </div>
+        <div class="guide__meta span-5 start-8">
+          <p>Всё держится на баффе света: +20% к силе атаки на 60 секунд, минус 2 секунды за каждый пропущенный удар.</p>
+          
+          <button class="link" type="button" data-video="cK0QfpGBDF8" data-title="Служитель вечности: видеогайд">Смотреть видеогайд целиком</button>
+        </div>
+      </div>
+      <div class="grid guide"><div class="guide__list" role="tablist" aria-label="Механики: Служитель вечности"><div class="guide__grp"><p class="guide__group t-label">Испытание 1</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="lauriel-1-t" aria-controls="lauriel-1" aria-selected="false" tabindex="-1">Зеркало и копья</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 2</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="lauriel-0-t" aria-controls="lauriel-0" aria-selected="true">Старт: два блока</button><button class="guide__tab" type="button" role="tab" id="lauriel-2-t" aria-controls="lauriel-2" aria-selected="false" tabindex="-1">Продление баффа</button></div></div><div class="guide__grp"><p class="guide__group t-label">Испытание 3</p><div class="guide__pills"><button class="guide__tab" type="button" role="tab" id="lauriel-3-t" aria-controls="lauriel-3" aria-selected="false" tabindex="-1">Молот</button><button class="guide__tab" type="button" role="tab" id="lauriel-4-t" aria-controls="lauriel-4" aria-selected="false" tabindex="-1">Коса</button><button class="guide__tab" type="button" role="tab" id="lauriel-5-t" aria-controls="lauriel-5" aria-selected="false" tabindex="-1">Лук</button><button class="guide__tab" type="button" role="tab" id="lauriel-6-t" aria-controls="lauriel-6" aria-selected="false" tabindex="-1">Лужи-темницы</button></div></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-1" aria-labelledby="lauriel-1-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-1.jpg" width="800" height="458" aria-label="Служитель вечности: зеркало и копья, запись боя" data-source="inven" data-subject="Служитель вечности Зеркало и копья"><source src="assets/clips/lauriel-1.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 1. Убить босса, ни разу не попав в зону копий</p><h3>Зеркало и копья</h3><p>Примерно раз в минуту Лауриэль направляет зеркало на игрока с агро, остальные трое получают прямоугольник. Разведите прямоугольники так, чтобы копья никого не задели.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="780" data-title="Служитель вечности: видеогайд">Смотреть в видео с 13:00</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-0" aria-labelledby="lauriel-0-t"><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-0.jpg" width="800" height="458" aria-label="Служитель вечности: старт: два блока, запись боя" data-source="inven" data-subject="Служитель вечности Старт: два блока"><source src="assets/clips/lauriel-0.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Ни на секунду не потерять бафф света</p><h3>Старт: два блока</h3><p>Бой открывается двумя блоками подряд. Успех даёт лужу с баффом света: +20% к силе атаки на 60 секунд. Встаньте в неё все вместе.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="745" data-title="Служитель вечности: видеогайд">Смотреть в видео с 12:25</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-2" aria-labelledby="lauriel-2-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-2.jpg" width="800" height="458" aria-label="Служитель вечности: продление баффа, запись боя" data-source="inven" data-subject="Служитель вечности Продление баффа"><source src="assets/clips/lauriel-2.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 2. Ни на секунду не потерять бафф света</p><h3>Продление баффа</h3><p>Каждые 30–40 секунд Лауриэль даёт блок или контратаку. Блок: два подряд, хватит первого. Контратака: продлевает бафф так же.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="845" data-title="Служитель вечности: видеогайд">Смотреть в видео с 14:05</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-3" aria-labelledby="lauriel-3-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-3.jpg" width="800" height="458" aria-label="Служитель вечности: молот, запись боя" data-source="inven" data-subject="Служитель вечности Молот"><source src="assets/clips/lauriel-3.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Молот</h3><p>Захват молотом и кольцевые лужи: под них попадать можно. В конце медленный блок. Сначала будет жёлтая вспышка, это ещё не он.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="921" data-title="Служитель вечности: видеогайд">Смотреть в видео с 15:21</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-4" aria-labelledby="lauriel-4-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-4.jpg" width="800" height="458" aria-label="Служитель вечности: коса, запись боя" data-source="inven" data-subject="Служитель вечности Коса"><source src="assets/clips/lauriel-4.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Коса</h3><p>Коса гоняется за игроками и запирает пойманных. Двигайтесь не переставая. Затем Лауриэль стягивает всех к себе и бьёт.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="963" data-title="Служитель вечности: видеогайд">Смотреть в видео с 16:03</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-5" aria-labelledby="lauriel-5-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-5.jpg" width="800" height="458" aria-label="Служитель вечности: лук, запись боя" data-source="inven" data-subject="Служитель вечности Лук"><source src="assets/clips/lauriel-5.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Лук</h3><p>Стрелы и прямоугольники на игроках: первые стрелы и зоны на испытание не влияют, но оглушают. Уворачиваться нужно от финального выстрела.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="996" data-title="Служитель вечности: видеогайд">Смотреть в видео с 16:36</button></div></div><div class="guide__panel grid" role="tabpanel" id="lauriel-6" aria-labelledby="lauriel-6-t" hidden><div class="guide__gif span-7"><video class="clip" muted loop playsinline preload="none" poster="assets/clips/lauriel-6.jpg" width="800" height="458" aria-label="Служитель вечности: лужи-темницы, запись боя" data-source="inven" data-subject="Служитель вечности Лужи-темницы"><source src="assets/clips/lauriel-6.mp4" type="video/mp4"></video></div><div class="guide__text span-5 start-8"><p class="t-label guide__mission">Испытание 3. Избежать четырёх Ударов погибели</p><h3>Лужи-темницы</h3><p>Лужи ползут за игроками и запирают. Сами они испытание не проваливают, но запертый не успеет к финалу. В конце блок.</p><button class="link" type="button" data-video="cK0QfpGBDF8" data-t="1015" data-title="Служитель вечности: видеогайд">Смотреть в видео с 16:55</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="section rewards" id="rewards" aria-labelledby="rewards-h" style="--h: 2">
+    <div class="wrap">
+      <div class="grid rewards__head">
+        <h2 class="span-7" id="rewards-h">Награды. <span class="muted">За этап на персонажа, за испытания на Наследие.</span></h2>
+        <p class="span-5 start-8 t-lead">Героическая сложность выдаёт и награду обычной. Предметы за этап привязываются к персонажу, лимит золота эндгейма на событие не действует.</p>
+      </div>
+
+      <div class="rewards__stage">
+        <p class="t-label muted rewards__cap">Награда за первое прохождение этапа, на персонажа</p>
+        <table class="rt"><thead><tr><th scope="col">Предмет</th><th scope="col"><span class="rt__head"><img class="ri__icon" src="assets/img/icons/box-norm.png" width="40" height="40" alt="" loading="lazy" decoding="async">Обычная</span></th><th scope="col"><span class="rt__head"><img class="ri__icon" src="assets/img/icons/box-hard.png" width="40" height="40" alt="" loading="lazy" decoding="async">Героическая</span></th></tr></thead><tbody><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/gold.png" width="36" height="36" alt="" loading="lazy" decoding="async">Золотой слиток</span></th><td class="mono">10 000 золота</td><td class="mono">20 000 золота</td></tr><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/runite.png" width="36" height="36" alt="" loading="lazy" decoding="async">Шкатулка с эпическим рунитом</span></th><td class="mono">1</td><td class="mono">1</td></tr><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/crystal-w.png" width="36" height="36" alt="" loading="lazy" decoding="async">Оружейный кристалл судьбы</span></th><td class="mono">1000</td><td class="mono">2000</td></tr><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/crystal-g.png" width="36" height="36" alt="" loading="lazy" decoding="async">Защитный кристалл судьбы</span></th><td class="mono">3000</td><td class="mono">6000</td></tr><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/stone.png" width="36" height="36" alt="" loading="lazy" decoding="async">Большой камень судьбы</span></th><td class="mono">40</td><td class="mono">80</td></tr><tr><th scope="row"><span class="rt__item"><img class="ri__icon" src="assets/img/icons/shards.png" width="36" height="36" alt="" loading="lazy" decoding="async">Средний мешочек с осколками судьбы</span></th><td class="mono">25</td><td class="mono">50</td></tr></tbody></table>
+      </div>
+      <div class="rewards__ms">
+        <p class="t-label muted rewards__cap">Награды за испытания на Наследие, по числу выполненных</p>
+        <div class="ms" role="table" aria-label="Награды за испытания">
+          <div class="ms__row ms__row--stars" role="row"><div class="ms__lab" role="rowheader"></div><div class="ms__star"><span class="mono">3</span></div><div class="ms__star"><span class="mono">6</span></div><div class="ms__star"><span class="mono">9</span></div><div class="ms__star"><span class="mono">12</span></div><div class="ms__star"><span class="mono">15</span></div><div class="ms__star"><span class="mono">16</span></div><div class="ms__star"><span class="mono">17</span></div><div class="ms__star"><span class="mono">18</span></div></div>
+          <div class="ms__row" role="row"><div class="ms__lab t-label" role="rowheader">Обычная</div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/reset.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сертификат на сброс рунита</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/runite.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с эпическим рунитом</span><span class="ms__n mono">×2</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/fixed.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с эпическим рунитом на выбор</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/chaos.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с сияющей Искрой Хаоса</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/pouch.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сумка с кошелем реликтовых гравировок</span><span class="ms__n mono">×1</span></div><div class="ms__cell ms__cell--none"><span class="t-small muted">—</span></div><div class="ms__cell ms__cell--none"><span class="t-small muted">—</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/deck.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Шулерская колода «Великое противостояние» III</span><span class="ms__n mono">×1</span></div></div>
+          <div class="ms__row ms__row--hard" role="row"><div class="ms__lab t-label" role="rowheader">Героическая</div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/reset.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сертификат на сброс рунита</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/runite.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с эпическим рунитом</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/fixed.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с эпическим рунитом на выбор</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/chaos.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с сияющей Искрой Хаоса</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/pouch.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сумка с кошелем реликтовых гравировок</span><span class="ms__n mono">×1</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/bracelet.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Сундук с жетоном на замену эффекта браслета</span><span class="ms__n mono">×10</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/title.png" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Титул «Эхо погибели»</span></div><div class="ms__cell"><img class="ri__icon" src="assets/img/icons/mvp.jpg" width="56" height="56" alt="" loading="lazy" decoding="async"><span class="ms__name">Фон MVP «Эхо погибели»</span></div></div>
+        </div>
+        <ol class="ms-list"><li><span class="ms__star"><span class="mono">3</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/reset.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сертификат на сброс рунита ×1</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/reset.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сертификат на сброс рунита ×1</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">6</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/runite.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с эпическим рунитом ×2</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/runite.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с эпическим рунитом ×1</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">9</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/fixed.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с эпическим рунитом на выбор ×1</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/fixed.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с эпическим рунитом на выбор ×1</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">12</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/chaos.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с сияющей Искрой Хаоса ×1</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/chaos.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с сияющей Искрой Хаоса ×1</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">15</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/pouch.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сумка с кошелем реликтовых гравировок ×1</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/pouch.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сумка с кошелем реликтовых гравировок ×1</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">16</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/bracelet.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Сундук с жетоном на замену эффекта браслета ×10</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">17</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/title.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Титул «Эхо погибели»</span><span class="t-label muted">героическая</span></div></div></li><li><span class="ms__star"><span class="mono">18</span></span><div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/deck.png" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Шулерская колода «Великое противостояние» III ×1</span><span class="t-label muted">обычная</span></div><div class="ms-li"><img class="ri__icon" src="assets/img/icons/mvp.jpg" width="40" height="40" alt="" loading="lazy" decoding="async"><span>Фон MVP «Эхо погибели»</span><span class="t-label muted">героическая</span></div></div></li></ol>
+      </div>
+      <div class="grid grid--top rewards__fin">
+        <div class="span-6 rewards__fin-text">
+          <p class="t-label muted">18 испытаний на героической сложности</p>
+          <h3>Фон MVP «Эхо погибели»</h3>
+          <p>Главная награда события: фон экрана MVP. Вместе с ним на 17 испытаниях выдаётся титул «Эхо погибели», на 16 — десять сундуков с жетонами браслета.</p>
+        </div>
+        <figure class="span-5 start-8 rewards__mvp"><img src="assets/img/shots/mvp-bg.jpg" width="452" height="434" loading="lazy" decoding="async" alt="Фон MVP «Эхо погибели»: персонаж в золотом сиянии над руинами" data-source="client" data-subject="Фон MVP"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word" data-moment="liquid-type">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Эхо стихнет 13 января</h2><p class="t-lead">Событие закрывается до начала технических работ. Успейте закрыть все 18 испытаний.</p></div>
+        <a class="btn btn--primary" href="#bosses">Выбрать босса<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word mo-lt__type" aria-hidden="true">Погибель</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Эхо погибели</a>
+          <p class="footer__lede">Фанатский гайд по событию «Эхо погибели» в Lost Ark на русском сервере.</p>
+          <a class="discord" href="https://discord.com/users/346621596125102083" target="_blank" rel="noopener" aria-label="Автор в Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            <span>Discord</span>
+          </a>
+        </div>
+        <div class="span-2 footer__col"><h3>Этапы</h3><ul><li><a href="#sentinel">Страж святилища</a></li><li><a href="#morphe">Шёпот желания</a></li><li><a href="#prokel">Рыцарь кошмара</a></li><li><a href="#ashtarot">Пленница грёз</a></li><li><a href="#firehorn">Пламя ярости</a></li><li><a href="#lauriel">Служитель вечности</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Гайды Inven, 미니무르</h3><ul><li><a href="https://www.inven.co.kr/board/lostark/4821/110777" rel="noopener">Этап 1</a></li><li><a href="https://www.inven.co.kr/board/lostark/4821/110793" rel="noopener">Этап 2</a></li><li><a href="https://www.inven.co.kr/board/lostark/4821/110815" rel="noopener">Этап 3</a></li><li><a href="https://www.inven.co.kr/board/lostark/4821/110850" rel="noopener">Этап 4</a></li><li><a href="https://www.inven.co.kr/board/lostark/4821/110877" rel="noopener">Этап 5</a></li><li><a href="https://www.inven.co.kr/board/lostark/4821/110903" rel="noopener">Этап 6</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Источники</h3><ul><li><a href="https://lostark.ru/news/2699" rel="noopener">Новость lostark.ru</a></li><li><a href="https://lostarkcodex.com/ru/" rel="noopener">Lost Ark Codex</a></li><li><a href="https://youtu.be/V6aGpKThAiY" rel="noopener">Видео: 바보온돌, этап 1</a></li><li><a href="https://youtu.be/5z1UujuZ8CY" rel="noopener">Видео: 바보온돌, этап 2</a></li><li><a href="https://youtu.be/cK0QfpGBDF8" rel="noopener">Видео: Memorizer, этапы 3–6</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>Lost Ark принадлежит Smilegate RPG, русский сервер ведёт Astrum Entertainment. Неофициальный гайд.</span>
+        <span class="credits">Арт и иконки: Smilegate RPG, lostark.ru, Lost Ark Codex. Записи боя: 미니무르, Inven. Видео: 바보온돌, Memorizer</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="vid" id="vid" aria-label="Видеогайд">
+  <div class="vid__bar"><p class="vid__title t-small" id="vid-title">Видеогайд</p><button class="btn btn--secondary btn--sm" type="button" data-vid-close>Закрыть</button></div>
+  <div class="vid__frame"></div>
+</dialog>
+<script>
+
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  /* the clips: a muted loop plays only while its panel is shown and on screen */
+  const seen = new WeakMap();
+  const sync = () => document.querySelectorAll('video.clip').forEach(v => {
+    const on = !v.closest('[hidden]') && seen.get(v) && !still.matches;
+    if (on) { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); } else if (!v.paused) v.pause();
+  });
+  const io = new IntersectionObserver(es => { es.forEach(x => seen.set(x.target, x.isIntersecting)); sync(); }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('video.clip').forEach(v => { io.observe(v); if (still.matches) v.controls = true; });
+  document.addEventListener('click', ev => { if (ev.target.closest('[role="tab"]')) setTimeout(sync, 0); });
+  document.addEventListener('keydown', ev => { if (ev.target.closest?.('[role="tab"]')) setTimeout(sync, 0); });
+  /* the video guide in a dialog: the player loads only when asked for */
+  const dlg = document.getElementById('vid'), frame = dlg.querySelector('.vid__frame');
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-video]');
+    if (!b) return;
+    const t = b.dataset.t ? '&start=' + b.dataset.t : '';
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0' + t +
+      '" title="' + (b.dataset.title || 'Видеогайд') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    dlg.querySelector('#vid-title').textContent = b.dataset.title || 'Видеогайд';
+    dlg.showModal();
+  });
+  const close = () => { dlg.close(); };
+  dlg.addEventListener('close', () => { frame.innerHTML = ''; });
+  dlg.querySelector('[data-vid-close]').addEventListener('click', close);
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) close(); });
+})();
+
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
