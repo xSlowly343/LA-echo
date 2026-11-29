@@ -207,8 +207,10 @@
   .ms-li .t-label { font-size: 11px; }
 
   /* ---------- the video dialog */
-  .vid { width: min(1100px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--r-lg); background: #0b0b0b; color: #fff; overflow: hidden; }
-  .vid::backdrop { background: rgb(0 0 0 / .78); backdrop-filter: blur(6px); }
+  .vid-layer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .82); }
+  .vid-layer[hidden] { display: none; }
+  html.vid-open { overflow: hidden; }
+  .vid { width: min(1100px, 100%); border-radius: var(--r-lg); background: #0b0b0b; color: #fff; overflow: hidden; }
   .vid__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 18px; }
   .vid__bar p { margin: 0; }
   .vid__frame { aspect-ratio: 16 / 9; background: #000; }

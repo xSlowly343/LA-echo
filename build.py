@@ -351,21 +351,38 @@ JS = r"""
   document.querySelectorAll('video.clip').forEach(v => { io.observe(v); if (still.matches) v.controls = true; });
   document.addEventListener('click', ev => { if (ev.target.closest('[role="tab"]')) setTimeout(sync, 0); });
   document.addEventListener('keydown', ev => { if (ev.target.closest?.('[role="tab"]')) setTimeout(sync, 0); });
-  /* the video guide in a dialog: the player loads only when asked for */
-  const dlg = document.getElementById('vid'), frame = dlg.querySelector('.vid__frame');
+  /* the video guide in an overlay (not a <dialog>: YouTube refuses to play inside the top layer) */
+  const layer = document.getElementById('vid'), frame = layer.querySelector('.vid__frame');
+  let back = null;
+  const close = () => {
+    if (layer.hidden) return;
+    layer.hidden = true; frame.replaceChildren(); document.documentElement.classList.remove('vid-open');
+    if (back) back.focus();
+  };
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-video]');
     if (!b) return;
-    const t = b.dataset.t ? '&start=' + b.dataset.t : '';
-    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0' + t +
-      '" title="' + (b.dataset.title || 'Видеогайд') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    dlg.querySelector('#vid-title').textContent = b.dataset.title || 'Видеогайд';
-    dlg.showModal();
+    /* a phone: the YouTube app (or its site) plays it full screen at the right second;
+       an embedded player there goes black once it starts */
+    if (matchMedia('(max-width: 767px), (pointer: coarse)').matches) {
+      window.open('https://youtu.be/' + b.dataset.video + (b.dataset.t ? '?t=' + b.dataset.t : ''), '_blank', 'noopener');
+      return;
+    }
+    back = b;
+    const f = document.createElement('iframe');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = b.dataset.title || 'Видеогайд';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0&playsinline=1' + (b.dataset.t ? '&start=' + b.dataset.t : '');
+    frame.replaceChildren(f);
+    layer.querySelector('#vid-title').textContent = b.dataset.title || 'Видеогайд';
+    layer.hidden = false; document.documentElement.classList.add('vid-open');
+    layer.querySelector('[data-vid-close]').focus();
   });
-  const close = () => { dlg.close(); };
-  dlg.addEventListener('close', () => { frame.innerHTML = ''; });
-  dlg.querySelector('[data-vid-close]').addEventListener('click', close);
-  dlg.addEventListener('click', ev => { if (ev.target === dlg) close(); });
+  layer.querySelector('[data-vid-close]').addEventListener('click', close);
+  layer.addEventListener('click', ev => { if (ev.target === layer) close(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
 })();
 """
 

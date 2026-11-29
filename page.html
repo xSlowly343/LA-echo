@@ -172,10 +172,12 @@
   </div>
 </footer>
 
-<dialog class="vid" id="vid" aria-label="Видеогайд">
-  <div class="vid__bar"><p class="vid__title t-small" id="vid-title">Видеогайд</p><button class="btn btn--secondary btn--sm" type="button" data-vid-close>Закрыть</button></div>
-  <div class="vid__frame"></div>
-</dialog>
+<div class="vid-layer" id="vid" role="dialog" aria-modal="true" aria-labelledby="vid-title" hidden>
+  <div class="vid">
+    <div class="vid__bar"><p class="vid__title t-small" id="vid-title">Видеогайд</p><button class="btn btn--secondary btn--sm" type="button" data-vid-close>Закрыть</button></div>
+    <div class="vid__frame"></div>
+  </div>
+</div>
 <script>
 {{JS}}
 </script>
